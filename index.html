@@ -2,17 +2,56 @@
 <html lang="en-US">
   <head>
     <title>Personal Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css?family=Catamaran:300"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Mona+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <script src="./enc.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Thank you https://www.svgrepo.com for your open catalogue of icons -->
     <style>
+      /* cake theme (cake/ui css/themes/cake.css): redsky on skeuo-glass */
+      :root {
+        color-scheme: dark;
+        --ui-bg: #0c0a1c;
+        --ui-surface: #17142c;
+        --ui-surface-2: #211d3b;
+        --ui-ink: #eceef3;
+        --ui-ink-2: #b6b8c8;
+        --ui-muted: #8285a0;
+        --ui-accent: #ff6a2b;
+        --ui-accent-text: #ff9563;
+        --ui-accent-2: #4d72e6;
+        --ui-info: #7f9cf5;
+        --ui-card-border: rgb(255 255 255 / 0.12);
+        --ui-card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1),
+          0 20px 50px -24px rgb(0 0 0 / 0.6);
+        --ui-field-texture: url('bg/blob-ih-count.svg');
+        --ui-field-opacity: 0.3;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          color-scheme: light;
+          --ui-bg: #e2e2ee;
+          --ui-surface: #f0f0f7;
+          --ui-surface-2: #f8f8fc;
+          --ui-ink: #14152a;
+          --ui-ink-2: #3c3e58;
+          --ui-muted: #5b5d76;
+          --ui-accent-text: #b13c00;
+          --ui-accent-2: #2e4d9a;
+          --ui-info: #2e4d9a;
+          --ui-card-border: rgb(255 255 255 / 0.8);
+          --ui-card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9),
+            0 20px 50px -24px rgb(30 30 60 / 0.3);
+        }
+      }
+
       * {
         box-sizing: border-box;
-        font-family: 'Catamaran', Georgia, sans-serif;
         margin: 0;
         padding: 0;
       }
@@ -21,59 +60,151 @@
         min-height: 100%;
       }
 
+      /* the ui-backdrop recipe: orange field lower left, cobalt off the right */
       body {
+        position: relative;
+        isolation: isolate;
+        min-height: 100vh;
+        overflow-x: hidden;
         align-items: center;
-        background: linear-gradient(-50deg, #222, #111 80%, #000);
-        background-repeat: no-repeat;
-        color: #ddd;
+        background: var(--ui-bg);
+        color: var(--ui-ink);
         display: flex;
         flex-direction: column;
+        font-family: 'Mona Sans', ui-sans-serif, system-ui, sans-serif;
+      }
+
+      body::before,
+      body::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: var(--ui-field-opacity);
+        mask-image: var(--ui-field-texture);
+        mask-repeat: no-repeat;
+        mask-size: auto;
+      }
+
+      body::before {
+        background: var(--ui-accent);
+        mask-position: left -22rem bottom -20rem;
+      }
+
+      body::after {
+        background: var(--ui-accent-2);
+        mask-position: right -35rem top 0.5rem;
       }
 
       header {
         text-align: center;
-        line-height: 30px;
       }
 
       .name {
+        font-family: 'Chakra Petch', ui-sans-serif, sans-serif;
+        font-weight: 700;
         font-size: 60px;
         line-height: 60px;
         margin-top: 100px;
       }
 
+      .subhead {
+        font-family: 'Chakra Petch', ui-sans-serif, sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ui-accent-text);
+        margin-top: 14px;
+      }
+
       section {
-        margin: 8px;
+        margin: 8px 8px 32px;
+      }
+
+      /* a glass panel: translucent surface, thin light edge, backdrop blur */
+      .info-table {
+        width: 440px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 16px;
+        line-height: 27px;
+        align-items: center;
+        padding: 22px 26px;
+        background: color-mix(in srgb, var(--ui-surface) 45%, transparent);
+        border: 1px solid var(--ui-card-border);
+        box-shadow: var(--ui-card-shadow);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
       }
 
       .info-table svg {
-        text-align: center;
         width: 18px;
+        height: 18px;
       }
 
-      .info-table {
-        width: 400px;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 8px 14px;
-        line-height: 27px;
-        align-items: center;
+      .info-table svg,
+      .info-table svg path {
+        fill: var(--ui-muted);
+      }
+
+      .info-table svg rect {
+        fill: none;
       }
 
       a,
       a:visited {
-        color: #99f;
+        color: var(--ui-info);
         text-decoration: none;
       }
 
       a:hover,
       a:focus {
-        color: #ccf;
+        color: var(--ui-accent-text);
         text-decoration: underline;
       }
 
+      /* tablets: mid-size marks, fields in opposite corners so they don't meet */
+      @media screen and (max-width: 1200px) {
+        body::before,
+        body::after {
+          mask-size: 48rem;
+        }
+
+        body::before {
+          mask-position: left -20rem bottom -18rem;
+        }
+
+        body::after {
+          mask-position: right -28rem top -14rem;
+        }
+      }
+
       @media screen and (max-width: 500px) {
-        section {
-          width: calc(100% - 40px);
+        .name {
+          font-size: 44px;
+          line-height: 48px;
+          margin-top: 72px;
+        }
+
+        section,
+        .info-table {
+          width: calc(100% - 32px);
+        }
+
+        /* smaller marks on phones, fields pushed out to the corners */
+        body::before,
+        body::after {
+          mask-size: 40rem;
+        }
+
+        body::before {
+          mask-position: left -16rem bottom -14rem;
+        }
+
+        body::after {
+          mask-position: right -24rem top -8rem;
         }
       }
 
@@ -98,7 +229,7 @@
         </div>
         <div
           class="subhead"
-          enc-html="59a6fec4507d018384a389b5a9947af6;dd218de913305ba1673edee4fd253c0ace72a2f0d5607f0a92a227af044a934a"
+          enc-html="066d88948c62ba32ffe89cc38d97ba0e;8c60969ff53dbd3678996c8bb6edcb2212dc75c410ed2c05137b69073ec9a65fececc581f147da8b9d5d90c72d16359e"
         >
           Important Role
         </div>
